@@ -1,0 +1,7 @@
+# .github/metadata.yaml
+description: "Shared root namespace for the documents of TikTok."
+homepage: "https://rule.codes"
+readme:
+  family: E
+embedded-target: TikTok
+class: standard
