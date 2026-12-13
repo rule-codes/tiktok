@@ -1,10 +1,10 @@
 public import TikTok
 
 extension TikTok.Post.Video {
-    public static func invented(size: Int) -> Self {
+    public static func invented(size: Cardinal) -> Self {
         Self(
             info: Info(title: "A lantern. #law", privacy: .creator, as: .invented),
-            source: .file(size: size, part: 10 * 1_048_576)
+            source: .file(size: size, part: Cardinal(UInt(10 * 1_048_576)))
         )
     }
 }

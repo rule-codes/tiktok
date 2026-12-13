@@ -20,16 +20,17 @@ extension TikTok {
 extension TikTok.Upload: HTTP.Interface {}
 
 extension TikTok.Upload {
-    public static var minimum: Int { 5 * 1_048_576 }
+    public static var minimum: Cardinal { Cardinal(UInt(5 * 1_048_576)) }
 
-    public static var maximum: Int { 64 * 1_048_576 }
+    public static var maximum: Cardinal { Cardinal(UInt(64 * 1_048_576)) }
 
-    public static func chunk(_ part: Int, size: Int) -> Int {
+    public static func chunk(_ part: Cardinal, size: Cardinal) -> Cardinal {
         size < minimum ? size : min(max(part, minimum), maximum, size)
     }
 
-    public static func parts(of part: Int, size: Int) -> [Swift.Range<Int>] {
-        let chunk = chunk(part, size: size)
+    public static func parts(of part: Cardinal, size: Cardinal) -> [Swift.Range<Int>] {
+        let chunk = Int(bitPattern: chunk(part, size: size))
+        let size = Int(bitPattern: size)
         let count = max(size / max(chunk, 1), 1)
         return (0..<count).map { index in index * chunk..<(index == count - 1 ? size : (index + 1) * chunk) }
     }

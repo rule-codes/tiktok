@@ -10,12 +10,12 @@ extension TikTok.OAuth {
         @Named("refresh_token")
         public var refresh: String?
         @Named("expires_in")
-        public var lifetime: Int?
+        public var lifetime: Cardinal?
         @Named("open_id")
         public var account: String?
         public var scope: String?
 
-        public init(access: String, refresh: String?, lifetime: Int?, account: String?, scope: String?) {
+        public init(access: String, refresh: String?, lifetime: Cardinal?, account: String?, scope: String?) {
             self.access = access
             self.refresh = refresh
             self.lifetime = lifetime

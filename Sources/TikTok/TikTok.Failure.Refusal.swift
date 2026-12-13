@@ -50,12 +50,13 @@ extension TikTok.Failure.Refusal: Coding {
 
 extension TikTok.Failure.Refusal {
     static func error(in content: [Byte]) -> TikTok.Error? {
-        if let envelope = try? TikTok.Error.Envelope.coder.parse(content.span) {
-            return envelope.error
-        }
-        if let grant = try? TikTok.Error.Grant.coder.parse(content.span) {
+        do throws(JSON.Error) {
+            return try TikTok.Error.Envelope.coder.parse(content.span).error
+        } catch {}
+        do throws(JSON.Error) {
+            let grant = try TikTok.Error.Grant.coder.parse(content.span)
             return TikTok.Error(code: grant.error, message: grant.description, log: grant.log)
-        }
+        } catch {}
         return nil
     }
 }

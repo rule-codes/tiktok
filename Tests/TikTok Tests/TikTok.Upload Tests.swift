@@ -41,11 +41,12 @@ extension TikTok.Upload.Test.Unit {
     @Test
     func `a video under 5 MB goes whole, and the last part of a larger one takes what is left`() {
         let mb = 1_048_576
+        func bytes(_ count: Int) -> Cardinal { Cardinal(UInt(count)) }
 
-        #expect(TikTok.Upload.parts(of: 10 * mb, size: 3) == [0..<3])
-        #expect(TikTok.Upload.parts(of: 10 * mb, size: 25 * mb + 7) == [0..<10 * mb, 10 * mb..<25 * mb + 7])
-        #expect(TikTok.Upload.parts(of: mb, size: 12 * mb) == [0..<5 * mb, 5 * mb..<12 * mb])
-        #expect(TikTok.Upload.parts(of: 100 * mb, size: 200 * mb).count == 3)
+        #expect(TikTok.Upload.parts(of: bytes(10 * mb), size: 3) == [0..<3])
+        #expect(TikTok.Upload.parts(of: bytes(10 * mb), size: bytes(25 * mb + 7)) == [0..<10 * mb, 10 * mb..<25 * mb + 7])
+        #expect(TikTok.Upload.parts(of: bytes(mb), size: bytes(12 * mb)) == [0..<5 * mb, 5 * mb..<12 * mb])
+        #expect(TikTok.Upload.parts(of: bytes(100 * mb), size: bytes(200 * mb)).count == 3)
     }
 
     @Test

@@ -23,7 +23,7 @@ extension TikTok.Post {
         @Absent(false)
         public var unstitched: Bool
         @Named("max_video_post_duration_sec")
-        public var duration: Int?
+        public var duration: Cardinal?
 
         public init(
             username: String,
@@ -32,7 +32,7 @@ extension TikTok.Post {
             uncommented: Bool,
             unduetted: Bool,
             unstitched: Bool,
-            duration: Int?
+            duration: Cardinal?
         ) {
             self.username = username
             self.nickname = nickname
