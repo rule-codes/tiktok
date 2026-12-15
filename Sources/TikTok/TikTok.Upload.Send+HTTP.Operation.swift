@@ -7,8 +7,8 @@ extension TikTok.Upload.Send: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .put
         HTTP.Content<HTTP.Router.Request, TikTok.Upload.Bytes>(TikTok.Upload.Bytes())
-        HTTP.Header.Field<TikTok.Upload.Range>(.contentRange)
-        HTTP.Header.Field<IETF.RFC.`9110`.MediaType>(.contentType)
+        HTTP.Header.Field<HTTP.Router.Request, TikTok.Upload.Range>(.contentRange)
+        HTTP.Header.Field<HTTP.Router.Request, IETF.RFC.`9110`.MediaType>(.contentType)
         HTTP.Target.Value()
     }
 }
