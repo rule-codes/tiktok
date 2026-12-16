@@ -13,7 +13,7 @@ extension TikTok.Post.Publish.Status: HTTP.Operation {
         HTTP.Body.Coded(HTTP.Body.JSON(JSON.Object(JSON.Member("publish_id", TikTok.Post.ID.coder))))
     }
 
-    public static var reply: TikTok.Data<TikTok.Post.Status.Coder> {
+    public static var reply: TikTok.Data<TikTok.Post.Status.Codec> {
         TikTok.data(TikTok.Post.Status.self)
     }
 }

@@ -13,7 +13,7 @@ extension TikTok.Post.Publish.Start: HTTP.Operation {
         HTTP.Body.json(TikTok.Post.Video.self)
     }
 
-    public static var reply: TikTok.Data<TikTok.Post.Upload.Coder> {
+    public static var reply: TikTok.Data<TikTok.Post.Upload.Codec> {
         TikTok.data(TikTok.Post.Upload.self)
     }
 }

@@ -12,7 +12,7 @@ extension TikTok.Post.Publish.Creator: HTTP.Operation {
         HTTP.Segment("")
     }
 
-    public static var reply: TikTok.Data<TikTok.Post.Creator.Coder> {
+    public static var reply: TikTok.Data<TikTok.Post.Creator.Codec> {
         TikTok.data(TikTok.Post.Creator.self)
     }
 }

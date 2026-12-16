@@ -58,28 +58,30 @@ extension TikTok.Upload.Test.Unit {
     }
 }
 
-extension TikTok.Upload.Test.Integration {
-    @Test
-    func `the upload over a client without a token reads 206, 201 and a refusal`() async throws {
-        let statuses = Mutex<[IETF.RFC.`9110`.Status]>([.partialContent, .created, .forbidden])
-        let asked = Mutex<[HTTP.Router.Request]>([])
-        let network = HTTP.Client.answered { request in
-            asked.withLock { $0.append(request) }
-            let status = statuses.withLock { $0.removeFirst() }
-            return HTTP.Router.Response(status: status, headers: .init([]), content: [])
-        }
-        let upload = TikTok.Upload(over: network)
-        let address = TikTok.Upload.Test.Unit.address
-        let mp4 = IETF.RFC.`9110`.MediaType("video", "mp4")
+#if HTTPClient
+    extension TikTok.Upload.Test.Integration {
+        @Test
+        func `the upload over a client without a token reads 206, 201 and a refusal`() async throws {
+            let statuses = Mutex<[IETF.RFC.`9110`.Status]>([.partialContent, .created, .forbidden])
+            let asked = Mutex<[HTTP.Router.Request]>([])
+            let network = HTTP.Client.answered { request in
+                asked.withLock { $0.append(request) }
+                let status = statuses.withLock { $0.removeFirst() }
+                return HTTP.Router.Response(status: status, headers: .init([]), content: [])
+            }
+            let upload = TikTok.Upload(over: network)
+            let address = TikTok.Upload.Test.Unit.address
+            let mp4 = IETF.RFC.`9110`.MediaType("video", "mp4")
 
-        #expect(try await upload.send(bytes("ab"), range: .init(0..<2, of: 3), type: mp4, to: address) == .partial)
-        #expect(try await upload.send(bytes("c"), range: .init(2..<3, of: 3), type: mp4, to: address) == .complete)
-        await #expect(throws: TikTok.Failure.refused(TikTok.Error(code: "", message: "", log: nil), .forbidden)) {
-            try await upload.send(bytes("c"), range: .init(2..<3, of: 3), type: mp4, to: address)
+            #expect(try await upload.send(bytes("ab"), range: .init(0..<2, of: 3), type: mp4, to: address) == .partial)
+            #expect(try await upload.send(bytes("c"), range: .init(2..<3, of: 3), type: mp4, to: address) == .complete)
+            await #expect(throws: TikTok.Failure.refused(TikTok.Error(code: "", message: "", log: nil), .forbidden)) {
+                try await upload.send(bytes("c"), range: .init(2..<3, of: 3), type: mp4, to: address)
+            }
+            let requests = asked.withLock { $0 }
+            #expect(requests.map(\.target.reference) == Array(repeating: "https://upload.example/v?id=1", count: 3))
+            #expect(requests.allSatisfy { $0.headers[.authorization].isEmpty })
+            #expect(requests[1].headers[.contentRange].first?.text == "bytes 2-2/3")
         }
-        let requests = asked.withLock { $0 }
-        #expect(requests.map(\.target.reference) == Array(repeating: "https://upload.example/v?id=1", count: 3))
-        #expect(requests.allSatisfy { $0.headers[.authorization].isEmpty })
-        #expect(requests[1].headers[.contentRange].first?.text == "bytes 2-2/3")
     }
-}
+#endif
